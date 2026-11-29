@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c20">
+  <title>Lullock — The Night Tide</title>
+  <link rel="stylesheet" href="night.css">
+  <script defer src="dial-art.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="session.js"></script>
+</head>
+<body data-phase="welcome">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="masthead">
+      <div class="wordmark">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Lullock
+      </div>
+      <button class="sound quiet-button" id="sound" type="button" aria-pressed="true">
+        <span class="sound-wave" aria-hidden="true"></span>
+        <span id="sound-label">Sound on</span>
+      </button>
+    </header>
+
+    <main class="scene">
+      <div class="story">
+        <p class="chapter"><span class="chapter-line" aria-hidden="true"></span><span id="chapter">A bedtime puzzle</span></p>
+        <h1 id="title" tabindex="-1">The Night Tide</h1>
+        <p class="description" id="description">Turn an inlaid tide dial and join its lines to the shore. With each seam, the room grows quieter.</p>
+
+        <div class="scene-actions">
+          <button class="primary" id="begin" type="button">Begin the tide <span aria-hidden="true">↗</span></button>
+          <button class="quiet-button text-button" id="ending-action" type="button" hidden>Skip to goodnight</button>
+        </div>
+        <div id="breath-state" class="breath-state" role="status" hidden></div>
+        <div id="dial-help" class="sr-only" role="status"></div>
+      </div>
+
+      <figure class="instrument" aria-label="The night tide dial">
+        <canvas id="dial" width="528" height="528" aria-hidden="true"></canvas>
+        <div class="instrument-label" id="instrument-label" aria-hidden="true">The tide dial</div>
+      </figure>
+    </main>
+
+    <footer class="dock">
+      <div id="instructions" class="instructions">
+        <span class="keypair" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd></span>
+        <span id="input-hint">Arrow keys or drag to turn</span>
+      </div>
+      <div class="turns" id="turns" hidden>
+        <button class="quiet-button turn-button" id="left" type="button" aria-label="Turn the dial left">←</button>
+        <button class="quiet-button turn-button" id="right" type="button" aria-label="Turn the dial right">→</button>
+      </div>
+      <div id="progress" class="progress" aria-label="Three tidal seams">
+        <i></i><i></i><i></i><span id="progress-label">Three tidal seams</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
